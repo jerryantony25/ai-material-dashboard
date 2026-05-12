@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Material Dashboard</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#0f172a;
+color:white;
+overflow-x:hidden;
+}
+
+/* HEADER */
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+background:#111827;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:30px;
+font-weight:bold;
+color:#00e5ff;
+}
+
+nav{
+display:flex;
+gap:25px;
+flex-wrap:wrap;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#00e5ff;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+background:
+linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),
+url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1600&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+}
+
+.hero-content h1{
+font-size:65px;
+margin-bottom:20px;
+animation:fadeUp 1s ease;
+}
+
+.hero-content p{
+font-size:22px;
+margin-bottom:35px;
+color:#ddd;
+}
+
+.btn{
+display:inline-block;
+padding:15px 30px;
+background:#00e5ff;
+color:black;
+text-decoration:none;
+border-radius:10px;
+font-weight:bold;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:translateY(-5px);
+}
+
+/* MATERIALS */
+
+.materials{
+padding:90px 8%;
+}
+
+.section-title{
+text-align:center;
+font-size:42px;
+margin-bottom:60px;
+color:#00e5ff;
+}
+
+.material-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+}
+
+.material-card{
+background:#1e293b;
+padding:30px;
+border-radius:20px;
+transition:0.4s;
+position:relative;
+overflow:hidden;
+}
+
+.material-card:hover{
+transform:translateY(-10px);
+}
+
+.material-card::before{
+content:'';
+position:absolute;
+top:0;
+left:-100%;
+width:100%;
+height:100%;
+background:rgba(255,255,255,0.08);
+transition:0.5s;
+}
+
+.material-card:hover::before{
+left:100%;
+}
+
+.material-card h3{
+font-size:30px;
+margin-bottom:15px;
+}
+
+.material-card p{
+line-height:1.7;
+margin-bottom:15px;
+color:#ddd;
+}
+
+.material-card span{
+display:inline-block;
+padding:8px 15px;
+background:#00e5ff;
+color:black;
+border-radius:30px;
+font-weight:bold;
+}
+
+/* SEARCH */
+
+.search-box{
+max-width:500px;
+margin:0 auto 50px;
+display:flex;
+}
+
+.search-box input{
+width:100%;
+padding:16px;
+border:none;
+border-radius:10px;
+font-size:16px;
+}
+
+/* COMPARISON */
+
+.comparison{
+padding:90px 8%;
+background:#111827;
+}
+
+.compare-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.compare-box{
+background:#1e293b;
+padding:30px;
+border-radius:20px;
+transition:0.4s;
+}
+
+.compare-box:hover{
+transform:scale(1.04);
+}
+
+.compare-box h3{
+margin-bottom:20px;
+font-size:28px;
+color:#00e5ff;
+}
+
+.compare-box ul{
+line-height:2;
+padding-left:20px;
+}
+
+/* AI CHAT */
+
+.chatbot{
+padding:90px 8%;
+}
+
+.chat-box{
+max-width:800px;
+margin:auto;
+background:#1e293b;
+padding:25px;
+border-radius:20px;
+}
+
+.chat-area{
+height:320px;
+overflow-y:auto;
+background:#111827;
+padding:20px;
+border-radius:15px;
+margin-bottom:20px;
+}
+
+.bot,
+.user{
+padding:14px;
+margin:10px 0;
+border-radius:12px;
+max-width:80%;
+}
+
+.bot{
+background:#334155;
+}
+
+.user{
+background:#00e5ff;
+color:black;
+margin-left:auto;
+text-align:right;
+}
+
+.chat-input{
+display:flex;
+gap:10px;
+}
+
+.chat-input input{
+flex:1;
+padding:15px;
+border:none;
+border-radius:10px;
+font-size:16px;
+}
+
+.chat-input button{
+padding:15px 25px;
+border:none;
+background:#00e5ff;
+color:black;
+font-weight:bold;
+border-radius:10px;
+cursor:pointer;
+}
+
+/* SERVICES */
+
+.services{
+padding:90px 8%;
+background:#111827;
+}
+
+.service-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:25px;
+}
+
+.service-card{
+background:#1e293b;
+padding:35px;
+border-radius:20px;
+text-align:center;
+transition:0.4s;
+}
+
+.service-card:hover{
+transform:translateY(-10px);
+}
+
+.service-card i{
+font-size:55px;
+margin-bottom:20px;
+color:#00e5ff;
+}
+
+/* CONTACT */
+
+.contact{
+padding:90px 8%;
+}
+
+.contact form{
+max-width:700px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.contact input,
+.contact textarea{
+padding:16px;
+border:none;
+border-radius:10px;
+font-size:16px;
+}
+
+.contact textarea{
+height:180px;
+resize:none;
+}
+
+.contact button{
+padding:16px;
+background:#00e5ff;
+color:black;
+font-weight:bold;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:30px;
+background:#111827;
+}
+
+/* FLOAT */
+
+.float-btn{
+position:fixed;
+bottom:25px;
+right:25px;
+width:65px;
+height:65px;
+background:#25D366;
+display:flex;
+justify-content:center;
+align-items:center;
+border-radius:50%;
+font-size:32px;
+color:white;
+text-decoration:none;
+box-shadow:0 5px 20px rgba(0,0,0,0.5);
+animation:bounce 2s infinite;
+}
+
+/* ANIMATIONS */
+
+@keyframes bounce{
+0%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+100%{transform:translateY(0);}
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+header{
+flex-direction:column;
+gap:15px;
+}
+
+.hero-content h1{
+font-size:42px;
+}
+
+.hero-content p{
+font-size:18px;
+}
+
+.section-title{
+font-size:34px;
+}
+
+.chat-input{
+flex-direction:column;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">AI MATERIAL DASHBOARD</div>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#materials">Materials</a>
+<a href="#comparison">Comparison</a>
+<a href="#chatbot">AI Assistant</a>
+<a href="#services">Services</a>
+<a href="#contact">Contact</a>
+</nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<h1>Smart Material Selection Platform</h1>
+
+<p>
+AI-powered dashboard for advanced 3D printing materials.
+</p>
+
+<a href="#materials" class="btn">
+Explore Materials
+</a>
+
+</div>
+
+</section>
+
+<!-- MATERIALS -->
+
+<section class="materials" id="materials">
+
+<h2 class="section-title">
+Material Dashboard
+</h2>
+
+<div class="search-box">
+<input type="text" id="searchInput"
+placeholder="Search material..."
+onkeyup="searchMaterial()">
+</div>
+
+<div class="material-grid" id="materialGrid">
+
+<div class="material-card">
+<h3>PLA</h3>
+<p>Eco-friendly prototype material.</p>
+<span>Medium Strength</span>
+</div>
+
+<div class="material-card">
+<h3>ABS</h3>
+<p>Industrial-grade heat resistant material.</p>
+<span>High Strength</span>
+</div>
+
+<div class="material-card">
+<h3>PETG</h3>
+<p>Durable engineering thermoplastic.</p>
+<span>Durable</span>
+</div>
+
+<div class="material-card">
+<h3>TPU</h3>
+<p>Flexible material for soft products.</p>
+<span>Flexible</span>
+</div>
+
+<div class="material-card">
+<h3>Nylon</h3>
+<p>Strong and wear resistant material.</p>
+<span>Industrial</span>
+</div>
+
+<div class="material-card">
+<h3>Biocompatible</h3>
+<p>Medical-grade printing material.</p>
+<span>Medical</span>
+</div>
+
+</div>
+
+</section>
+
+<!-- COMPARISON -->
+
+<section class="comparison" id="comparison">
+
+<h2 class="section-title">
+Material Comparison
+</h2>
+
+<div class="compare-grid">
+
+<div class="compare-box">
+<h3>PLA vs ABS</h3>
+
+<ul>
+<li>PLA is eco-friendly</li>
+<li>ABS is heat resistant</li>
+<li>PLA is easier to print</li>
+<li>ABS is more durable</li>
+</ul>
+
+</div>
+
+<div class="compare-box">
+<h3>PETG vs TPU</h3>
+
+<ul>
+<li>PETG is rigid</li>
+<li>TPU is flexible</li>
+<li>PETG has chemical resistance</li>
+<li>TPU suits wearable products</li>
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CHATBOT -->
+
+<section class="chatbot" id="chatbot">
+
+<h2 class="section-title">
+AI Material Assistant
+</h2>
+
+<div class="chat-box">
+
+<div class="chat-area" id="chatArea">
+
+<div class="bot">
+Hello! Ask about materials like PLA, ABS or TPU.
+</div>
+
+</div>
+
+<div class="chat-input">
+
+<input type="text"
+id="userInput"
+placeholder="Ask something...">
+
+<button onclick="sendMessage()">
+Send
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+
+<h2 class="section-title">
+Industrial Services
+</h2>
+
+<div class="service-grid">
+
+<div class="service-card">
+<i class="fa-solid fa-cube"></i>
+<h3>3D Printing</h3>
+</div>
+
+<div class="service-card">
+<i class="fa-solid fa-microchip"></i>
+<h3>AI Manufacturing</h3>
+</div>
+
+<div class="service-card">
+<i class="fa-solid fa-layer-group"></i>
+<h3>Post Processing</h3>
+</div>
+
+<div class="service-card">
+<i class="fa-solid fa-scanner-gun"></i>
+<h3>3D Scanning</h3>
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+<h2 class="section-title">
+Contact Us
+</h2>
+
+<form>
+
+<input type="text" placeholder="Your Name">
+
+<input type="email" placeholder="Your Email">
+
+<textarea placeholder="Your Message"></textarea>
+
+<button type="submit">
+Submit Report
+</button>
+
+</form>
+
+</section>
+
+<footer>
+
+<p>
+© 2026 AI Material Dashboard
+</p>
+
+</footer>
+
+<!-- FLOATING BUTTON -->
+
+<a href="https://wa.me/919940185761"
+target="_blank"
+class="float-btn">
+
+<i class="fa-brands fa-whatsapp"></i>
+
+</a>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function searchMaterial(){
+
+let input=document.getElementById('searchInput').value.toLowerCase();
+
+let cards=document.querySelectorAll('.material-card');
+
+cards.forEach(card=>{
+
+let text=card.innerText.toLowerCase();
+
+if(text.includes(input)){
+card.style.display='block';
+}
+else{
+card.style.display='none';
+}
+
+});
+
+}
+
+function sendMessage(){
+
+const input=document.getElementById('userInput');
+
+const chatArea=document.getElementById('chatArea');
+
+if(input.value.trim()==='') return;
+
+const user=document.createElement('div');
+
+user.classList.add('user');
+
+user.innerText=input.value;
+
+chatArea.appendChild(user);
+
+let reply='Please ask about 3D printing materials.';
+
+const text=input.value.toLowerCase();
+
+if(text.includes('pla')){
+reply='PLA is eco-friendly and ideal for prototypes.';
+}
+
+else if(text.includes('abs')){
+reply='ABS is durable and heat resistant.';
+}
+
+else if(text.includes('petg')){
+reply='PETG has strong chemical resistance.';
+}
+
+else if(text.includes('tpu')){
+reply='TPU is flexible and soft.';
+}
+
+else if(text.includes('nylon')){
+reply='Nylon is strong and wear resistant.';
+}
+
+setTimeout(()=>{
+
+const bot=document.createElement('div');
+
+bot.classList.add('bot');
+
+bot.innerText=reply;
+
+chatArea.appendChild(bot);
+
+chatArea.scrollTop=chatArea.scrollHeight;
+
+},500);
+
+input.value='';
+
+}
+
+</script>
+
+</body>
+</html>
